@@ -15,10 +15,10 @@
 | OpenAI | Written | Stand-in server only. No paid call was made |
 | n8n | Written | Stand-in server only. No real n8n was used |
 | Notifications | Done, inside the app | API tests, screen tests |
-| Deployment | Written down, not done | Start scripts were run locally in production mode |
+| Deployment | Demo online on GitHub Pages. The whole app is written down, not done | Start scripts were run locally in production mode |
 
 ## Not checked yet
 
-- The pages were tested in a simulated browser and looked at through a print tool. Nobody has gone through them in Chrome, Safari or Firefox yet.
+- The online demo was looked at in Chromium at computer and phone width. Safari, Firefox and a real phone were not tried.
 - Setup was run on Linux. The scripts are written for Windows too, but were not run there.
 - Screen readers were not tried by hand.

@@ -12,7 +12,7 @@ import { useToast } from '@/ui/toast';
 import { GRID } from '@/workflow/graph';
 import { STEPS } from '@/workflow/steps';
 import { blocks, validate, type Owned } from '@/workflow/validate';
-import { edgeTypes, LineActions, NODE_ORIGIN, nodeTypes, type StepNode, type TrackEdge } from './canvas';
+import { edgeTypes, firstView, LineActions, NODE_ORIGIN, nodeTypes, type StepNode, type TrackEdge } from './canvas';
 import { Inspector } from './Inspector';
 import { RunDialog } from './RunDialog';
 import { same, useDrawing } from './useDrawing';
@@ -135,7 +135,7 @@ function Builder({ first }: { first: Workflow }) {
     setListOpen(false);
     if (!id) return;
     select(id);
-    void flow.fitView({ nodes: [{ id }], maxZoom: 1.1, duration: 300, padding: 1.4 });
+    void flow.fitView({ nodes: [{ id }], maxZoom: 1.1, duration: 300, padding: '35%' });
   };
 
   const run = () => {
@@ -144,6 +144,7 @@ function Builder({ first }: { first: Workflow }) {
   };
 
   const lineActions = useMemo(() => ({ insert: (edge: string) => setInsertInto(edge), remove: drawing.removeLine }), [drawing.removeLine]);
+  const [view] = useState(() => firstView(first.graph));
   const hasStart = graph.nodes.some((n) => n.type === 'start');
 
   return (
@@ -153,7 +154,7 @@ function Builder({ first }: { first: Workflow }) {
         <div className="flex items-center gap-0.5">
           <IconButton icon="undo" label="Undo (Ctrl+Z)" disabled={!drawing.canUndo} onClick={drawing.undo} />
           <IconButton icon="redo" label="Redo (Ctrl+Y)" disabled={!drawing.canRedo} onClick={drawing.redo} />
-          <IconButton icon="tidy" label="Tidy up the steps" onClick={() => { drawing.tidy(); setTimeout(() => void flow.fitView({ duration: 300, padding: 0.15, maxZoom: 1.1 }), 40); }} />
+          <IconButton icon="tidy" label="Tidy up the steps" onClick={() => { drawing.tidy(); setTimeout(() => void flow.fitView({ duration: 300, padding: '6%', maxZoom: 1.1 }), 40); }} />
         </div>
         <div className="ml-auto flex items-center gap-2 pb-1">
           <button type="button" className="btn" disabled={!dirty || saving} onClick={() => void save().then(() => toast.say('Saved')).catch(() => {})}>{saving ? 'Saving…' : dirty ? 'Save' : 'Saved'}</button>
@@ -189,7 +190,7 @@ function Builder({ first }: { first: Workflow }) {
             onConnectStart={() => setConnecting(true)} onConnectEnd={() => setConnecting(false)} onClickConnectStart={() => setConnecting(true)} onClickConnectEnd={() => setConnecting(false)}
             connectionLineStyle={{ stroke: 'var(--track)', strokeWidth: 10 }} connectionRadius={36}
             snapToGrid snapGrid={[GRID, GRID]} deleteKeyCode={null} minZoom={0.25} maxZoom={1.6}
-            fitView fitViewOptions={{ padding: 0.15, maxZoom: 1.05 }}
+            fitView fitViewOptions={view}
             onDragOver={(e) => { if (e.dataTransfer.types.includes('application/step')) e.preventDefault(); }}
             onDrop={(e) => {
               const type = e.dataTransfer.getData('application/step') as StepType;
@@ -206,7 +207,7 @@ function Builder({ first }: { first: Workflow }) {
         <div className="absolute left-3 top-3 z-10 flex rounded-plate border-2 border-track bg-sheet">
           <IconButton icon="minus" small label="Zoom out" onClick={() => void flow.zoomOut({ duration: 150 })} />
           <IconButton icon="plus" small label="Zoom in" onClick={() => void flow.zoomIn({ duration: 150 })} />
-          <IconButton icon="fit" small label="Show everything" onClick={() => void flow.fitView({ duration: 300, padding: 0.15, maxZoom: 1.1 })} />
+          <IconButton icon="fit" small label="Show everything" onClick={() => void flow.fitView({ duration: 300, padding: '6%', maxZoom: 1.1 })} />
         </div>
 
         {current && (

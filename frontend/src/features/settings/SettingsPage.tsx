@@ -4,7 +4,7 @@ import { useAiKey, useChange, useConnections, useMeta } from '@/api/queries';
 import type { AiKeyStatus, Connection, Settings, User } from '@/api/types';
 import { useSession, useUser } from '@/app/session';
 import { Check, CopyBox, Dialog, Field, IconButton, Loading, messageOf, PageHead, Problem } from '@/ui';
-import { ago, number } from '@/ui/format';
+import { ago, day, number } from '@/ui/format';
 import { useToast } from '@/ui/toast';
 
 export function SettingsPage() {
@@ -74,7 +74,7 @@ function Ai() {
               <button className="btn justify-self-start" disabled={put.isPending}>Save key</button>
             </form>
           )}
-          <Field label="Usual model" hint={meta.data && `US dollars per million tokens, in and out, on ${meta.data.prices_checked_on}: ${meta.data.models.map((m) => `${m.label} ${m.input} and ${m.output}`).join(', ')}.`}>
+          <Field label="Usual model" hint={meta.data && `US dollars per million tokens, in and out, on ${day(meta.data.prices_checked_on, { day: 'numeric', month: 'long', year: 'numeric' })}: ${meta.data.models.map((m) => `${m.label} ${m.input} and ${m.output}`).join(', ')}.`}>
             {(p) => <select {...p} className="field max-w-xs" value={user.settings.default_model} onChange={(e) => save({ settings: { default_model: e.target.value } })}>{meta.data?.models.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}</select>}
           </Field>
           <form onSubmit={(e) => { e.preventDefault(); save({ settings: { daily_token_limit: Number(new FormData(e.currentTarget).get('limit')) } }); }}>

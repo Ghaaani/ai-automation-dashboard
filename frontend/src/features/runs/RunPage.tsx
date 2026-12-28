@@ -5,7 +5,7 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { newKey } from '@/api/client';
 import { cancelRun, isOver, retryRun, useRun } from '@/api/queries';
 import type { Run, RunEvent, RunStep } from '@/api/types';
-import { edgeTypes, NODE_ORIGIN, nodeTypes, toEdge, type StepNode, type TrackEdge } from '@/features/workflows/canvas';
+import { edgeTypes, firstView, NODE_ORIGIN, nodeTypes, toEdge, type StepNode, type TrackEdge } from '@/features/workflows/canvas';
 import { Tiles } from '@/features/workflows/BuilderPage';
 import { IconButton, Loading, Problem, Status } from '@/ui';
 import { clockMs, cx, dateTime, duration, money, number, TRIGGER } from '@/ui/format';
@@ -123,6 +123,7 @@ function Late({ run }: { run: Run }) {
 
 function Board({ run, selected, onSelect }: { run: Run; selected: string | null; onSelect: (id: string) => void }) {
   const graph = useMemo(() => cleanGraph(run.graph!), [run.graph]);
+  const [view] = useState(() => firstView(graph));
   const steps = useMemo(() => new Map((run.steps ?? []).map((s) => [s.node_id, s])), [run.steps]);
   const nodes = useMemo<StepNode[]>(() => graph.nodes.map((n) => ({ id: n.id, type: 'step', position: n.position, data: { step: n, run: steps.get(n.id) }, selected: n.id === selected, draggable: false, connectable: false })), [graph, steps, selected]);
   const edges = useMemo<TrackEdge[]>(() => graph.edges.map((e) => ({ ...toEdge(e, steps), selectable: false, focusable: false })), [graph, steps]);
@@ -131,7 +132,7 @@ function Board({ run, selected, onSelect }: { run: Run; selected: string | null;
     <ReactFlow<StepNode, TrackEdge>
       className="tiles !bg-none" nodes={nodes} edges={edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes} nodeOrigin={NODE_ORIGIN}
       onNodeClick={(_, n) => onSelect(n.id)} nodesConnectable={false} nodesDraggable={false} deleteKeyCode={null}
-      minZoom={0.2} maxZoom={1.4} fitView fitViewOptions={{ padding: 0.12, maxZoom: 1.1 }} zoomOnScroll={false} preventScrolling={false}
+      minZoom={0.2} maxZoom={1.4} fitView fitViewOptions={view} zoomOnScroll={false} preventScrolling={false}
       aria-label="The workflow, with the state of every step"
     >
       <Tiles />
@@ -147,6 +148,9 @@ function StepPanel({ step }: { step: RunStep }) {
         {step.error && <p className={cx('rounded-plate px-3 py-2 font-medium', step.status === 'failed' ? 'bg-bad-soft' : 'bg-wait-soft')}>{step.error}</p>}
         {step.reused && <p className="hint">This step worked in the run before, so its answer was kept and it was not done again.</p>}
         {step.status === 'skipped' && <p>Its path was not taken in this run.</p>}
+        {step.status === 'queued' && <p>It waits for a free worker.</p>}
+        {step.status === 'running' && <p>It is at work now.</p>}
+        {step.status === 'waiting' && !step.error && <p>It waits until its time is up.</p>}
         {step.status === 'pending' && <p>The run has not come here yet.</p>}
         {step.output && <div><h3 className="mb-1.5">Gave back</h3><Values data={step.output} /></div>}
         {step.input && Object.keys(step.input).length > 0 && <details><summary className="cursor-pointer font-semibold">What it worked with</summary><div className="mt-2"><Values data={step.input} /></div></details>}

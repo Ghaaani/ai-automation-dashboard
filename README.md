@@ -4,6 +4,8 @@ Draw a workflow from AI steps, questions and web calls. Run it, watch every step
 
 It is a small tool in the spirit of n8n, built to show how such a tool works inside: a visual editor, a workflow engine on a real queue, signed webhooks, prompt versions and cost tracking.
 
+**[Try the demo](https://ghaaani.github.io/ai-automation-dashboard/)**, with sample data and no account.
+
 **It works without any key or paid service.** Until an OpenAI key is added, a labelled stand-in gives demo answers through the same code path.
 
 ## What it is for, and for whom
@@ -101,7 +103,7 @@ Results on 28 December 2026, PHP 8.3.6:
 | Screen and logic tests | 78 of 78 pass |
 | Whole system on SQLite and on MySQL: parallel branches, 20 equal starts at once, stop, retry, signed webhooks, blocked private addresses, streaming, the real screens on the real API | 14 of 14 pass on each |
 
-**What was only tested with stand-ins:** OpenAI and n8n. Small local servers played their part, so the requests, signatures and streaming are checked, but no call to the real OpenAI and no real n8n has been made yet. It has not been put online yet either.
+**What was only tested with stand-ins:** OpenAI and n8n. Small local servers played their part, so the requests, signatures and streaming are checked, but no call to the real OpenAI and no real n8n has been made yet. The demo is online. The whole app with its server is not yet.
 
 ## What is not in it
 

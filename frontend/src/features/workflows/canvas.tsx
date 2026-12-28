@@ -13,6 +13,13 @@ export type TrackEdge = Edge<{ branch: Branch; from?: StepStatus; to?: StepStatu
 /** What the small buttons on a selected line do. Null on the run page, where nothing can be changed. */
 export const LineActions = createContext<{ insert: (edge: string) => void; remove: (edge: string) => void } | null>(null);
 
+/** Shows the whole drawing with some air around it. On a phone that would be too small to read, so there it starts at the first two steps. */
+export const firstView = (graph: Graph) => {
+  const start = graph.nodes.find((n) => n.type === 'start')?.id;
+  const next = graph.edges.find((e) => e.source === start)?.target;
+  return { padding: '6%', maxZoom: 1.05, nodes: window.innerWidth < 768 && start && next ? [{ id: start }, { id: next }] : undefined } as const;
+};
+
 export const toEdge = (e: Graph['edges'][number], steps?: Map<string, RunStep>): TrackEdge => ({
   id: e.id, type: 'track', source: e.source, target: e.target, sourceHandle: e.branch,
   data: { branch: e.branch, from: steps?.get(e.source)?.status, to: steps?.get(e.target)?.status },
@@ -38,7 +45,7 @@ const StepPlate = memo(function StepPlate({ data, isConnectable }: NodeProps<Ste
           {run ? (status === 'succeeded' ? `${STATUS.succeeded}${run.reused ? ', kept' : run.duration_ms !== null ? ` in ${duration(run.duration_ms)}` : ''}` : `${STATUS[run.status]}${run.attempt > 1 ? `, try ${run.attempt}` : ''}`) : summaryOf(step)}
         </span>
       </span>
-      {run && <span className="absolute -right-2 -top-2 rounded-full bg-sheet p-[3px]"><Lamp status={run.status} /></span>}
+      {run && <span className="absolute -right-2 -top-2 grid rounded-full bg-sheet p-[3px]"><Lamp status={run.status} /></span>}
       {problem && !run && <span className="absolute -right-2.5 -top-2.5 grid size-6 place-items-center rounded-full border-2 border-track bg-bad font-bold leading-none text-sheet" title={problem}>!</span>}
 
       {step.type !== 'start' && <Handle type="target" position={Position.Left} isConnectable={isConnectable} aria-label={`Way into ${labelOf(step)}`} />}

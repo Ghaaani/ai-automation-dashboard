@@ -52,7 +52,12 @@ export function Check({ label, hint, ...rest }: { label: string; hint?: string }
 export function Dialog({ open, onClose, title, children, wide }: { open: boolean; onClose: () => void; title: string; children: ReactNode; wide?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    if (open && !ref.current?.open) ref.current?.showModal();
+    if (open && ref.current && !ref.current.open) {
+      ref.current.showModal();
+      // The browser starts at the close button. In a form, the first field is the better place.
+      // On a touch screen that would open the keyboard over the dialog.
+      if (window.matchMedia('(pointer: fine)').matches) ref.current.querySelector<HTMLElement>('input:not([type=radio], [type=checkbox]), textarea, select')?.focus();
+    }
     if (!open && ref.current?.open) ref.current.close();
   }, [open]);
 

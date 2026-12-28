@@ -1,6 +1,6 @@
 # Going online
 
-None of this has been done yet. The start scripts were run on a local computer in production mode. Plans and limits are from the providers' own pages on 28 December 2026, so look again before you decide.
+The demo is online with GitHub Pages: https://ghaaani.github.io/ai-automation-dashboard/. The whole app is not online yet. Its start scripts were run on a local computer in production mode. Plans and limits are from the providers' own pages on 28 December 2026, so look again before you decide.
 
 ## First: the demo, free
 

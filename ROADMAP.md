@@ -4,9 +4,9 @@ Nothing on this page exists yet.
 
 ## Next
 
-1. Go through every page in a real browser and on a phone, and add screenshots to the README.
+1. Add screenshots to the README, and try the demo on real phones.
 2. One real call to OpenAI and one real n8n workflow in both directions.
-3. Put the demo online, then the whole app.
+3. Put the whole app online.
 
 ## Later
 

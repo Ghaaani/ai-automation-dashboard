@@ -1,5 +1,13 @@
 # Changes
 
+## 1.0.1, 28 December 2026
+
+Fixes after a look at the online demo in a real browser.
+
+- The board leaves some space around the drawing, and on a phone it starts large enough to read
+- Forms in a window start in the first field
+- The lamp on a step is round again, links inside a text are underlined, and a step that waits says so
+
 ## 1.0.0, 28 December 2026
 
 First complete version.
