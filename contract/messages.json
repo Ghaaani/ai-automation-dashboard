@@ -1,0 +1,10 @@
+[
+  { "customer": "Salma", "message": "Hello, my parcel should have arrived on Monday and I need it today for a birthday. Can you help?" },
+  { "customer": "Karim", "message": "Thank you, the lamp looks great in the living room." },
+  { "customer": "Ines", "message": "I was charged two times for the same invoice. Please refund one payment." },
+  { "customer": "Omar", "message": "Do you also sell the blue bowl in a bigger size?" },
+  { "customer": "Lina", "message": "The login page shows an error when I open it on my phone." },
+  { "customer": "Hugo", "message": "When does the shop open on Saturday?" },
+  { "customer": "Nadia", "message": "The glass arrived broken and I am very disappointed. I need a new one immediately." },
+  { "customer": "Adam", "message": "Could you change the delivery address to my office?" }
+]

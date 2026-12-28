@@ -1,0 +1,3073 @@
+{
+ "owned": {
+  "prompts": {
+   "7": [
+    1,
+    2
+   ]
+  },
+  "connections": [
+   3
+  ]
+ },
+ "cases": [
+  {
+   "name": "a small workflow that is ready",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "write",
+      "type": "text",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "text": "Hello {{start.message}}"
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{write.text}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>write",
+      "source": "start",
+      "target": "write",
+      "branch": null
+     },
+     {
+      "id": "write>result",
+      "source": "write",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": []
+  },
+  {
+   "name": "both exits of a question are used",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "check",
+      "type": "condition",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "left": "{{start.message}}",
+       "operator": "contains",
+       "right": "refund"
+      }
+     },
+     {
+      "id": "a",
+      "type": "text",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "text": "Hello {{start.message}}"
+      }
+     },
+     {
+      "id": "b",
+      "type": "text",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "text": "Hello {{start.message}}"
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>check",
+      "source": "start",
+      "target": "check",
+      "branch": null
+     },
+     {
+      "id": "check:yes>a",
+      "source": "check",
+      "target": "a",
+      "branch": "yes"
+     },
+     {
+      "id": "check:no>b",
+      "source": "check",
+      "target": "b",
+      "branch": "no"
+     },
+     {
+      "id": "a>result",
+      "source": "a",
+      "target": "result",
+      "branch": null
+     },
+     {
+      "id": "b>result",
+      "source": "b",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": []
+  },
+  {
+   "name": "nothing at all",
+   "graph": {
+    "nodes": [],
+    "edges": []
+   },
+   "codes": [
+    "no_start",
+    "only_start"
+   ]
+  },
+  {
+   "name": "only a start",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     }
+    ],
+    "edges": []
+   },
+   "codes": [
+    "only_start"
+   ]
+  },
+  {
+   "name": "two starts",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "start_2",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>result",
+      "source": "start",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": [
+    "many_starts"
+   ]
+  },
+  {
+   "name": "a loop of two steps",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "a",
+      "type": "text",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "text": "x"
+      }
+     },
+     {
+      "id": "b",
+      "type": "text",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "text": "y"
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>a",
+      "source": "start",
+      "target": "a",
+      "branch": null
+     },
+     {
+      "id": "a>b",
+      "source": "a",
+      "target": "b",
+      "branch": null
+     },
+     {
+      "id": "b>a",
+      "source": "b",
+      "target": "a",
+      "branch": null
+     },
+     {
+      "id": "b>result",
+      "source": "b",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": [
+    "loop"
+   ]
+  },
+  {
+   "name": "a step that leads to itself",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "a",
+      "type": "text",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "text": "x"
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>a",
+      "source": "start",
+      "target": "a",
+      "branch": null
+     },
+     {
+      "id": "a>a",
+      "source": "a",
+      "target": "a",
+      "branch": null
+     },
+     {
+      "id": "a>result",
+      "source": "a",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": [
+    "loop"
+   ]
+  },
+  {
+   "name": "a step on its own",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "a",
+      "type": "text",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "text": "x"
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>result",
+      "source": "start",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": [
+    "not_connected"
+   ]
+  },
+  {
+   "name": "a line to a deleted step",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>result",
+      "source": "start",
+      "target": "result",
+      "branch": null
+     },
+     {
+      "id": "start>gone",
+      "source": "start",
+      "target": "gone",
+      "branch": null
+     }
+    ]
+   },
+   "codes": [
+    "loose_line"
+   ]
+  },
+  {
+   "name": "the same line twice",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>result",
+      "source": "start",
+      "target": "result",
+      "branch": null
+     },
+     {
+      "id": "start>result",
+      "source": "start",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": [
+    "double_line"
+   ]
+  },
+  {
+   "name": "a line into start",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "a",
+      "type": "text",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "text": "x"
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>a",
+      "source": "start",
+      "target": "a",
+      "branch": null
+     },
+     {
+      "id": "a>start",
+      "source": "a",
+      "target": "start",
+      "branch": null
+     },
+     {
+      "id": "a>result",
+      "source": "a",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": [
+    "into_start",
+    "loop"
+   ]
+  },
+  {
+   "name": "a line out of result",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     },
+     {
+      "id": "a",
+      "type": "text",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "text": "x"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>result",
+      "source": "start",
+      "target": "result",
+      "branch": null
+     },
+     {
+      "id": "result>a",
+      "source": "result",
+      "target": "a",
+      "branch": null
+     }
+    ]
+   },
+   "codes": [
+    "after_result"
+   ]
+  },
+  {
+   "name": "an exit that does not exist",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "a",
+      "type": "text",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "text": "x"
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>a",
+      "source": "start",
+      "target": "a",
+      "branch": null
+     },
+     {
+      "id": "a:yes>result",
+      "source": "a",
+      "target": "result",
+      "branch": "yes"
+     }
+    ]
+   },
+   "codes": [
+    "wrong_branch"
+   ]
+  },
+  {
+   "name": "a question without an exit",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "check",
+      "type": "condition",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "left": "{{start.message}}",
+       "operator": "contains",
+       "right": "refund"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>check",
+      "source": "start",
+      "target": "check",
+      "branch": null
+     }
+    ]
+   },
+   "codes": [
+    "no_branch",
+    "no_result"
+   ]
+  },
+  {
+   "name": "a question with one exit",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "check",
+      "type": "condition",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "left": "{{start.message}}",
+       "operator": "contains",
+       "right": "refund"
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>check",
+      "source": "start",
+      "target": "check",
+      "branch": null
+     },
+     {
+      "id": "check:yes>result",
+      "source": "check",
+      "target": "result",
+      "branch": "yes"
+     }
+    ]
+   },
+   "codes": [
+    "one_branch"
+   ]
+  },
+  {
+   "name": "a question that is not filled in",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "check",
+      "type": "condition",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {}
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>check",
+      "source": "start",
+      "target": "check",
+      "branch": null
+     },
+     {
+      "id": "check:yes>result",
+      "source": "check",
+      "target": "result",
+      "branch": "yes"
+     },
+     {
+      "id": "check:no>result",
+      "source": "check",
+      "target": "result",
+      "branch": "no"
+     }
+    ]
+   },
+   "codes": [
+    "no_left",
+    "no_operator"
+   ]
+  },
+  {
+   "name": "nothing to compare with",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "check",
+      "type": "condition",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "left": "{{start.message}}",
+       "operator": "equals",
+       "right": ""
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>check",
+      "source": "start",
+      "target": "check",
+      "branch": null
+     },
+     {
+      "id": "check:yes>result",
+      "source": "check",
+      "target": "result",
+      "branch": "yes"
+     },
+     {
+      "id": "check:no>result",
+      "source": "check",
+      "target": "result",
+      "branch": "no"
+     }
+    ]
+   },
+   "codes": [
+    "no_right"
+   ]
+  },
+  {
+   "name": "is empty needs nothing to compare with",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "check",
+      "type": "condition",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "left": "{{start.message}}",
+       "operator": "is_empty",
+       "right": ""
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>check",
+      "source": "start",
+      "target": "check",
+      "branch": null
+     },
+     {
+      "id": "check:yes>result",
+      "source": "check",
+      "target": "result",
+      "branch": "yes"
+     },
+     {
+      "id": "check:no>result",
+      "source": "check",
+      "target": "result",
+      "branch": "no"
+     }
+    ]
+   },
+   "codes": []
+  },
+  {
+   "name": "a place without a step",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "a",
+      "type": "text",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "text": "{{nobody.text}}"
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>a",
+      "source": "start",
+      "target": "a",
+      "branch": null
+     },
+     {
+      "id": "a>result",
+      "source": "a",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": [
+    "unknown_place"
+   ]
+  },
+  {
+   "name": "a place that comes later",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "a",
+      "type": "text",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "text": "{{b.text}}"
+      }
+     },
+     {
+      "id": "b",
+      "type": "text",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "text": "x"
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>a",
+      "source": "start",
+      "target": "a",
+      "branch": null
+     },
+     {
+      "id": "a>b",
+      "source": "a",
+      "target": "b",
+      "branch": null
+     },
+     {
+      "id": "b>result",
+      "source": "b",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": [
+    "later_place"
+   ]
+  },
+  {
+   "name": "a place on another branch",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "check",
+      "type": "condition",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "left": "{{start.message}}",
+       "operator": "contains",
+       "right": "refund"
+      }
+     },
+     {
+      "id": "a",
+      "type": "text",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "text": "x"
+      }
+     },
+     {
+      "id": "b",
+      "type": "text",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "text": "{{a.text}}"
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>check",
+      "source": "start",
+      "target": "check",
+      "branch": null
+     },
+     {
+      "id": "check:yes>a",
+      "source": "check",
+      "target": "a",
+      "branch": "yes"
+     },
+     {
+      "id": "check:no>b",
+      "source": "check",
+      "target": "b",
+      "branch": "no"
+     },
+     {
+      "id": "a>result",
+      "source": "a",
+      "target": "result",
+      "branch": null
+     },
+     {
+      "id": "b>result",
+      "source": "b",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": [
+    "later_place"
+   ]
+  },
+  {
+   "name": "a field that the step does not have",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "a",
+      "type": "text",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "text": "{{start.email}}"
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>a",
+      "source": "start",
+      "target": "a",
+      "branch": null
+     },
+     {
+      "id": "a>result",
+      "source": "a",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": [
+    "unknown_field"
+   ]
+  },
+  {
+   "name": "an answer in fields is read by its names",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "ask",
+      "type": "ai",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "prompt": "Answer: {{start.message}}",
+       "answer": "fields",
+       "fields": [
+        {
+         "name": "topic",
+         "type": "text"
+        }
+       ]
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{ask.topic}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>ask",
+      "source": "start",
+      "target": "ask",
+      "branch": null
+     },
+     {
+      "id": "ask>result",
+      "source": "ask",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": []
+  },
+  {
+   "name": "text of a step that answers in fields",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "ask",
+      "type": "ai",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "prompt": "Answer: {{start.message}}",
+       "answer": "fields",
+       "fields": [
+        {
+         "name": "topic",
+         "type": "text"
+        }
+       ]
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{ask.text}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>ask",
+      "source": "start",
+      "target": "ask",
+      "branch": null
+     },
+     {
+      "id": "ask>result",
+      "source": "ask",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": [
+    "unknown_field"
+   ]
+  },
+  {
+   "name": "an AI step without a question",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "ask",
+      "type": "ai",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "prompt": " "
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>ask",
+      "source": "start",
+      "target": "ask",
+      "branch": null
+     },
+     {
+      "id": "ask>result",
+      "source": "ask",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": [
+    "no_question"
+   ]
+  },
+  {
+   "name": "an AI step with a prompt from the library",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "ask",
+      "type": "ai",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "prompt": "",
+       "prompt_id": 7,
+       "prompt_version": 2
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>ask",
+      "source": "start",
+      "target": "ask",
+      "branch": null
+     },
+     {
+      "id": "ask>result",
+      "source": "ask",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": []
+  },
+  {
+   "name": "a prompt of somebody else",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "ask",
+      "type": "ai",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "prompt": "Answer: {{start.message}}",
+       "prompt_id": 99
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>ask",
+      "source": "start",
+      "target": "ask",
+      "branch": null
+     },
+     {
+      "id": "ask>result",
+      "source": "ask",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": [
+    "no_prompt"
+   ]
+  },
+  {
+   "name": "a prompt version that does not exist",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "ask",
+      "type": "ai",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "prompt": "Answer: {{start.message}}",
+       "prompt_id": 7,
+       "prompt_version": 5
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>ask",
+      "source": "start",
+      "target": "ask",
+      "branch": null
+     },
+     {
+      "id": "ask>result",
+      "source": "ask",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": [
+    "no_prompt_version"
+   ]
+  },
+  {
+   "name": "fields without names",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "ask",
+      "type": "ai",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "prompt": "Answer: {{start.message}}",
+       "answer": "fields",
+       "fields": []
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>ask",
+      "source": "start",
+      "target": "ask",
+      "branch": null
+     },
+     {
+      "id": "ask>result",
+      "source": "ask",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": [
+    "no_fields"
+   ]
+  },
+  {
+   "name": "a choice with one option",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "ask",
+      "type": "ai",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "prompt": "Answer: {{start.message}}",
+       "answer": "fields",
+       "fields": [
+        {
+         "name": "kind",
+         "type": "choice",
+         "options": [
+          "a",
+          ""
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>ask",
+      "source": "start",
+      "target": "ask",
+      "branch": null
+     },
+     {
+      "id": "ask>result",
+      "source": "ask",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": [
+    "few_options"
+   ]
+  },
+  {
+   "name": "a field name with a space",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "my answer",
+         "value": "x"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>result",
+      "source": "start",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": [
+    "bad_name"
+   ]
+  },
+  {
+   "name": "two fields with one name",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "a",
+         "value": "1"
+        },
+        {
+         "name": "a",
+         "value": "2"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>result",
+      "source": "start",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": [
+    "same_name"
+   ]
+  },
+  {
+   "name": "a result without fields",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": []
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>result",
+      "source": "start",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": [
+    "empty_result"
+   ]
+  },
+  {
+   "name": "a call that is ready",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "call",
+      "type": "http",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "method": "GET",
+       "url": "https://api.example.com/orders/{{start.message}}"
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{call.body.total}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>call",
+      "source": "start",
+      "target": "call",
+      "branch": null
+     },
+     {
+      "id": "call>result",
+      "source": "call",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": []
+  },
+  {
+   "name": "a call without an address",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "call",
+      "type": "http",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "method": "GET",
+       "url": "orders/1"
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>call",
+      "source": "start",
+      "target": "call",
+      "branch": null
+     },
+     {
+      "id": "call>result",
+      "source": "call",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": [
+    "no_url"
+   ]
+  },
+  {
+   "name": "a call to a site chosen by the input",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "call",
+      "type": "http",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "method": "GET",
+       "url": "https://{{start.message}}/x"
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>call",
+      "source": "start",
+      "target": "call",
+      "branch": null
+     },
+     {
+      "id": "call>result",
+      "source": "call",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": [
+    "open_host"
+   ]
+  },
+  {
+   "name": "a call with a strange method",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "call",
+      "type": "http",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "method": "TRACE",
+       "url": "https://api.example.com/orders/{{start.message}}"
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>call",
+      "source": "start",
+      "target": "call",
+      "branch": null
+     },
+     {
+      "id": "call>result",
+      "source": "call",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": [
+    "no_method"
+   ]
+  },
+  {
+   "name": "n8n with a connection",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "send",
+      "type": "n8n",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "connection_id": 3,
+       "fields": []
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>send",
+      "source": "start",
+      "target": "send",
+      "branch": null
+     },
+     {
+      "id": "send>result",
+      "source": "send",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": []
+  },
+  {
+   "name": "n8n with the connection of somebody else",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "send",
+      "type": "n8n",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "connection_id": 4
+      }
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>send",
+      "source": "start",
+      "target": "send",
+      "branch": null
+     },
+     {
+      "id": "send>result",
+      "source": "send",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": [
+    "no_connection"
+   ]
+  },
+  {
+   "name": "empty text, a wait that is too long and a notification without a title",
+   "graph": {
+    "nodes": [
+     {
+      "id": "start",
+      "type": "start",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "message",
+         "type": "text",
+         "required": true
+        },
+        {
+         "name": "amount",
+         "type": "number",
+         "required": false
+        }
+       ]
+      }
+     },
+     {
+      "id": "a",
+      "type": "text",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "text": ""
+      }
+     },
+     {
+      "id": "pause",
+      "type": "wait",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "seconds": 500
+      }
+     },
+     {
+      "id": "tell",
+      "type": "notify",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {}
+     },
+     {
+      "id": "result",
+      "type": "result",
+      "label": "",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "config": {
+       "fields": [
+        {
+         "name": "answer",
+         "value": "{{start.message}}"
+        }
+       ]
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "start>a",
+      "source": "start",
+      "target": "a",
+      "branch": null
+     },
+     {
+      "id": "a>pause",
+      "source": "a",
+      "target": "pause",
+      "branch": null
+     },
+     {
+      "id": "pause>tell",
+      "source": "pause",
+      "target": "tell",
+      "branch": null
+     },
+     {
+      "id": "tell>result",
+      "source": "tell",
+      "target": "result",
+      "branch": null
+     }
+    ]
+   },
+   "codes": [
+    "no_text",
+    "bad_wait",
+    "no_title"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1078 @@
+[
+ {
+  "name": "text goes from step to step",
+  "graph": {
+   "nodes": [
+    {
+     "id": "start",
+     "type": "start",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "fields": [
+       {
+        "name": "message",
+        "type": "text",
+        "required": true
+       },
+       {
+        "name": "amount",
+        "type": "number",
+        "required": false
+       }
+      ]
+     }
+    },
+    {
+     "id": "write",
+     "type": "text",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "text": "Hello {{start.message}}"
+     }
+    },
+    {
+     "id": "result",
+     "type": "result",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "fields": [
+       {
+        "name": "answer",
+        "value": "{{write.text}}!"
+       }
+      ]
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "start>write",
+     "source": "start",
+     "target": "write",
+     "branch": null
+    },
+    {
+     "id": "write>result",
+     "source": "write",
+     "target": "result",
+     "branch": null
+    }
+   ]
+  },
+  "input": {
+   "message": "Ana"
+  },
+  "status": "succeeded",
+  "steps": {
+   "start": "succeeded",
+   "write": "succeeded",
+   "result": "succeeded"
+  },
+  "output": {
+   "answer": "Hello Ana!"
+  }
+ },
+ {
+  "name": "the path that is not taken is skipped, and so is what follows it",
+  "graph": {
+   "nodes": [
+    {
+     "id": "start",
+     "type": "start",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "fields": [
+       {
+        "name": "message",
+        "type": "text",
+        "required": true
+       },
+       {
+        "name": "amount",
+        "type": "number",
+        "required": false
+       }
+      ]
+     }
+    },
+    {
+     "id": "check",
+     "type": "condition",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "left": "{{start.message}}",
+      "operator": "contains",
+      "right": "refund"
+     }
+    },
+    {
+     "id": "a",
+     "type": "text",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "text": "yes"
+     }
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "text": "no"
+     }
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "text": "after {{b.text}}"
+     }
+    },
+    {
+     "id": "result",
+     "type": "result",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "fields": [
+       {
+        "name": "answer",
+        "value": "{{a.text}}{{c.text}}"
+       }
+      ]
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "start>check",
+     "source": "start",
+     "target": "check",
+     "branch": null
+    },
+    {
+     "id": "check:yes>a",
+     "source": "check",
+     "target": "a",
+     "branch": "yes"
+    },
+    {
+     "id": "check:no>b",
+     "source": "check",
+     "target": "b",
+     "branch": "no"
+    },
+    {
+     "id": "b>c",
+     "source": "b",
+     "target": "c",
+     "branch": null
+    },
+    {
+     "id": "a>result",
+     "source": "a",
+     "target": "result",
+     "branch": null
+    },
+    {
+     "id": "c>result",
+     "source": "c",
+     "target": "result",
+     "branch": null
+    }
+   ]
+  },
+  "input": {
+   "message": "I want a REFUND"
+  },
+  "status": "succeeded",
+  "steps": {
+   "start": "succeeded",
+   "check": "succeeded",
+   "a": "succeeded",
+   "b": "skipped",
+   "c": "skipped",
+   "result": "succeeded"
+  },
+  "output": {
+   "answer": "yes"
+  }
+ },
+ {
+  "name": "the other path",
+  "graph": {
+   "nodes": [
+    {
+     "id": "start",
+     "type": "start",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "fields": [
+       {
+        "name": "message",
+        "type": "text",
+        "required": true
+       },
+       {
+        "name": "amount",
+        "type": "number",
+        "required": false
+       }
+      ]
+     }
+    },
+    {
+     "id": "check",
+     "type": "condition",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "left": "{{start.message}}",
+      "operator": "contains",
+      "right": "refund"
+     }
+    },
+    {
+     "id": "a",
+     "type": "text",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "text": "yes"
+     }
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "text": "no"
+     }
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "text": "after {{b.text}}"
+     }
+    },
+    {
+     "id": "result",
+     "type": "result",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "fields": [
+       {
+        "name": "answer",
+        "value": "{{a.text}}{{c.text}}"
+       }
+      ]
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "start>check",
+     "source": "start",
+     "target": "check",
+     "branch": null
+    },
+    {
+     "id": "check:yes>a",
+     "source": "check",
+     "target": "a",
+     "branch": "yes"
+    },
+    {
+     "id": "check:no>b",
+     "source": "check",
+     "target": "b",
+     "branch": "no"
+    },
+    {
+     "id": "b>c",
+     "source": "b",
+     "target": "c",
+     "branch": null
+    },
+    {
+     "id": "a>result",
+     "source": "a",
+     "target": "result",
+     "branch": null
+    },
+    {
+     "id": "c>result",
+     "source": "c",
+     "target": "result",
+     "branch": null
+    }
+   ]
+  },
+  "input": {
+   "message": "Thank you"
+  },
+  "status": "succeeded",
+  "steps": {
+   "start": "succeeded",
+   "check": "succeeded",
+   "a": "skipped",
+   "b": "succeeded",
+   "c": "succeeded",
+   "result": "succeeded"
+  },
+  "output": {
+   "answer": "after no"
+  }
+ },
+ {
+  "name": "two results on two paths",
+  "graph": {
+   "nodes": [
+    {
+     "id": "start",
+     "type": "start",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "fields": [
+       {
+        "name": "message",
+        "type": "text",
+        "required": true
+       },
+       {
+        "name": "amount",
+        "type": "number",
+        "required": false
+       }
+      ]
+     }
+    },
+    {
+     "id": "check",
+     "type": "condition",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "left": "{{start.message}}",
+      "operator": "contains",
+      "right": "refund"
+     }
+    },
+    {
+     "id": "r1",
+     "type": "result",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "fields": [
+       {
+        "name": "first",
+        "value": "one"
+       }
+      ]
+     }
+    },
+    {
+     "id": "r2",
+     "type": "result",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "fields": [
+       {
+        "name": "second",
+        "value": "two"
+       }
+      ]
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "start>check",
+     "source": "start",
+     "target": "check",
+     "branch": null
+    },
+    {
+     "id": "check:yes>r1",
+     "source": "check",
+     "target": "r1",
+     "branch": "yes"
+    },
+    {
+     "id": "check:no>r2",
+     "source": "check",
+     "target": "r2",
+     "branch": "no"
+    }
+   ]
+  },
+  "input": {
+   "message": "refund"
+  },
+  "status": "succeeded",
+  "steps": {
+   "start": "succeeded",
+   "check": "succeeded",
+   "r1": "succeeded",
+   "r2": "skipped"
+  },
+  "output": {
+   "first": "one"
+  }
+ },
+ {
+  "name": "two branches side by side meet again",
+  "graph": {
+   "nodes": [
+    {
+     "id": "start",
+     "type": "start",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "fields": [
+       {
+        "name": "message",
+        "type": "text",
+        "required": true
+       },
+       {
+        "name": "amount",
+        "type": "number",
+        "required": false
+       }
+      ]
+     }
+    },
+    {
+     "id": "a",
+     "type": "text",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "text": "A"
+     }
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "text": "B"
+     }
+    },
+    {
+     "id": "result",
+     "type": "result",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "fields": [
+       {
+        "name": "answer",
+        "value": "{{a.text}}{{b.text}}"
+       }
+      ]
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "start>a",
+     "source": "start",
+     "target": "a",
+     "branch": null
+    },
+    {
+     "id": "start>b",
+     "source": "start",
+     "target": "b",
+     "branch": null
+    },
+    {
+     "id": "a>result",
+     "source": "a",
+     "target": "result",
+     "branch": null
+    },
+    {
+     "id": "b>result",
+     "source": "b",
+     "target": "result",
+     "branch": null
+    }
+   ]
+  },
+  "input": {
+   "message": "x"
+  },
+  "status": "succeeded",
+  "steps": {
+   "start": "succeeded",
+   "a": "succeeded",
+   "b": "succeeded",
+   "result": "succeeded"
+  },
+  "output": {
+   "answer": "AB"
+  }
+ },
+ {
+  "name": "a number stays a number",
+  "graph": {
+   "nodes": [
+    {
+     "id": "start",
+     "type": "start",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "fields": [
+       {
+        "name": "message",
+        "type": "text",
+        "required": true
+       },
+       {
+        "name": "amount",
+        "type": "number",
+        "required": false
+       }
+      ]
+     }
+    },
+    {
+     "id": "result",
+     "type": "result",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "fields": [
+       {
+        "name": "total",
+        "value": "{{start.amount}}"
+       }
+      ]
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "start>result",
+     "source": "start",
+     "target": "result",
+     "branch": null
+    }
+   ]
+  },
+  "input": {
+   "message": "x",
+   "amount": "12.5"
+  },
+  "status": "succeeded",
+  "steps": {
+   "start": "succeeded",
+   "result": "succeeded"
+  },
+  "output": {
+   "total": 12.5
+  }
+ },
+ {
+  "name": "a place inside a value is not filled in again",
+  "graph": {
+   "nodes": [
+    {
+     "id": "start",
+     "type": "start",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "fields": [
+       {
+        "name": "message",
+        "type": "text",
+        "required": true
+       },
+       {
+        "name": "amount",
+        "type": "number",
+        "required": false
+       }
+      ]
+     }
+    },
+    {
+     "id": "write",
+     "type": "text",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "text": "You said: {{start.message}}"
+     }
+    },
+    {
+     "id": "result",
+     "type": "result",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "fields": [
+       {
+        "name": "answer",
+        "value": "{{write.text}}"
+       }
+      ]
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "start>write",
+     "source": "start",
+     "target": "write",
+     "branch": null
+    },
+    {
+     "id": "write>result",
+     "source": "write",
+     "target": "result",
+     "branch": null
+    }
+   ]
+  },
+  "input": {
+   "message": "{{start.amount}} {{secret.key}}",
+   "amount": 5
+  },
+  "status": "succeeded",
+  "steps": {
+   "start": "succeeded",
+   "write": "succeeded",
+   "result": "succeeded"
+  },
+  "output": {
+   "answer": "You said: {{start.amount}} {{secret.key}}"
+  }
+ },
+ {
+  "name": "words cannot be compared as numbers",
+  "graph": {
+   "nodes": [
+    {
+     "id": "start",
+     "type": "start",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "fields": [
+       {
+        "name": "message",
+        "type": "text",
+        "required": true
+       },
+       {
+        "name": "amount",
+        "type": "number",
+        "required": false
+       }
+      ]
+     }
+    },
+    {
+     "id": "check",
+     "type": "condition",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "left": "{{start.message}}",
+      "operator": "greater_than",
+      "right": "10"
+     }
+    },
+    {
+     "id": "result",
+     "type": "result",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "fields": [
+       {
+        "name": "answer",
+        "value": "{{start.message}}"
+       }
+      ]
+     }
+    },
+    {
+     "id": "after",
+     "type": "text",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "text": "x"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "start>check",
+     "source": "start",
+     "target": "check",
+     "branch": null
+    },
+    {
+     "id": "check:yes>result",
+     "source": "check",
+     "target": "result",
+     "branch": "yes"
+    },
+    {
+     "id": "check:no>after",
+     "source": "check",
+     "target": "after",
+     "branch": "no"
+    }
+   ]
+  },
+  "input": {
+   "message": "many"
+  },
+  "status": "failed",
+  "steps": {
+   "start": "succeeded",
+   "check": "failed",
+   "result": "cancelled",
+   "after": "cancelled"
+  },
+  "output": null
+ },
+ {
+  "name": "numbers are compared as numbers",
+  "graph": {
+   "nodes": [
+    {
+     "id": "start",
+     "type": "start",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "fields": [
+       {
+        "name": "message",
+        "type": "text",
+        "required": true
+       },
+       {
+        "name": "amount",
+        "type": "number",
+        "required": false
+       }
+      ]
+     }
+    },
+    {
+     "id": "check",
+     "type": "condition",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "left": "{{start.amount}}",
+      "operator": "greater_than",
+      "right": "9"
+     }
+    },
+    {
+     "id": "r1",
+     "type": "result",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "fields": [
+       {
+        "name": "answer",
+        "value": "big"
+       }
+      ]
+     }
+    },
+    {
+     "id": "r2",
+     "type": "result",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "fields": [
+       {
+        "name": "answer",
+        "value": "small"
+       }
+      ]
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "start>check",
+     "source": "start",
+     "target": "check",
+     "branch": null
+    },
+    {
+     "id": "check:yes>r1",
+     "source": "check",
+     "target": "r1",
+     "branch": "yes"
+    },
+    {
+     "id": "check:no>r2",
+     "source": "check",
+     "target": "r2",
+     "branch": "no"
+    }
+   ]
+  },
+  "input": {
+   "message": "x",
+   "amount": 100
+  },
+  "status": "succeeded",
+  "steps": {
+   "start": "succeeded",
+   "check": "succeeded",
+   "r1": "succeeded",
+   "r2": "skipped"
+  },
+  "output": {
+   "answer": "big"
+  }
+ },
+ {
+  "name": "a demo AI step sorts a message",
+  "graph": {
+   "nodes": [
+    {
+     "id": "start",
+     "type": "start",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "fields": [
+       {
+        "name": "message",
+        "type": "text",
+        "required": true
+       },
+       {
+        "name": "amount",
+        "type": "number",
+        "required": false
+       }
+      ]
+     }
+    },
+    {
+     "id": "ask",
+     "type": "ai",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "prompt": "Sort this message.\n\nMessage: {{start.message}}",
+      "answer": "fields",
+      "fields": [
+       {
+        "name": "kind",
+        "type": "choice",
+        "options": [
+         "billing",
+         "delivery",
+         "other"
+        ]
+       },
+       {
+        "name": "urgent",
+        "type": "boolean"
+       }
+      ]
+     }
+    },
+    {
+     "id": "result",
+     "type": "result",
+     "label": "",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "config": {
+      "fields": [
+       {
+        "name": "kind",
+        "value": "{{ask.kind}}"
+       }
+      ]
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "start>ask",
+     "source": "start",
+     "target": "ask",
+     "branch": null
+    },
+    {
+     "id": "ask>result",
+     "source": "ask",
+     "target": "result",
+     "branch": null
+    }
+   ]
+  },
+  "input": {
+   "message": "My parcel is late and I need it today"
+  },
+  "status": "succeeded",
+  "steps": {
+   "start": "succeeded",
+   "ask": "succeeded",
+   "result": "succeeded"
+  },
+  "output": {
+   "kind": "delivery"
+  }
+ }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Friendly reply to a customer", "description": "A short answer in the tone of a small shop", "category": "Support", "tags": ["email", "customers"], "is_favorite": true,
+    "versions": [
+      { "note": "First try", "system": "You answer customers of a small online shop.", "body": "Write a reply to this message.\n\nMessage: {{message}}" },
+      { "note": "Shorter, and no promises", "system": "You answer customers of a small online shop. Never promise a refund or a date.", "body": "Write a friendly reply of at most three sentences to {{customer}}.\n\nMessage: {{message}}" },
+      { "note": "Answer in the customer's language", "system": "You answer customers of a small online shop. Never promise a refund or a date.", "body": "Write a friendly reply of at most three sentences to {{customer}}. Use the language of the message.\n\nMessage: {{message}}" }
+    ],
+    "draft": null
+  },
+  {
+    "title": "Sum up a long text", "description": "Three points and one open question", "category": "Reading", "tags": ["summary"], "is_favorite": true,
+    "versions": [ { "note": "", "system": "Only use what the text says.", "body": "Sum up this text in three short points. End with the one question it leaves open.\n\nText: {{text}}" } ],
+    "draft": "Sum up this text for {{reader}} in three short points. End with the one question it leaves open.\n\nText: {{text}}"
+  },
+  {
+    "title": "Product text from facts", "description": "Turns a list of facts into a product page", "category": "Shop", "tags": ["product", "writing"], "is_favorite": false,
+    "versions": [ { "note": "", "system": "Do not add facts that are not in the list.", "body": "Write a product text of 60 to 80 words from these facts.\n\nText: {{facts}}" } ],
+    "draft": null
+  },
+  {
+    "title": "Check a text for mistakes", "description": "Lists mistakes and leaves the text as it is", "category": "Reading", "tags": ["writing"], "is_favorite": false,
+    "versions": [],
+    "draft": "List the spelling and grammar mistakes in this text. Give the correct form of each. Do not rewrite the text.\n\nText: {{text}}"
+  }
+]

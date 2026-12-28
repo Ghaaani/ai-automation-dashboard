@@ -1,0 +1,196 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/sofia-sans/wght.css';
+@import '@fontsource-variable/sofia-sans-condensed/wght.css';
+@import '@fontsource-variable/spline-sans-mono/wght.css';
+@import '@xyflow/react/dist/base.css' layer(base);
+
+/*
+ * The look comes from a railway signal box: a pale control panel made of tiles, dark tracks across it,
+ * and small lamps that light up where the way is set. A workflow is a track plan. A run lights it.
+ *
+ * Colours have one job each. Yellow: the thing to press. Lamps: the state of a step.
+ */
+:root {
+  --panel: #c8d2c6;
+  --panel-joint: #b7c3b5;
+  --panel-deep: #a9b7a8;
+  --sheet: #f4f6f0;
+  --sheet-2: #e8ece3;
+  --line: #c9d0c4;
+  --ink: #18211e;
+  --ink-2: #47534d;
+  --track: #232c29;
+  --track-off: #56625c;
+  --lamp: #ffe9a3;
+  --press: #ffc52e;
+  --press-ink: #1b1708;
+  --good: #0f7a4c;
+  --bad: #c02a18;
+  --busy: #c02a18;
+  --wait: #8a5a00;
+  --good-soft: #d5ead9;
+  --bad-soft: #f8dcd5;
+  --wait-soft: #f8e7bd;
+  --bar: #35656b;
+  color-scheme: light;
+}
+
+:root[data-shift='night'] {
+  --panel: #333d39;
+  --panel-joint: #29322f;
+  --panel-deep: #47534e;
+  --sheet: #222a27;
+  --sheet-2: #2c3531;
+  --line: #414c47;
+  --ink: #edf1ea;
+  --ink-2: #b2beb7;
+  --track: #0e1211;
+  --track-off: #46514c;
+  --lamp: #ffe08a;
+  --press: #ffc52e;
+  --press-ink: #1b1708;
+  --good: #5fd09a;
+  --bad: #ff8a75;
+  --busy: #ff5b41;
+  --wait: #f2bd4b;
+  --good-soft: #1d4535;
+  --bad-soft: #57291f;
+  --wait-soft: #4d3b12;
+  --bar: #7fb9bd;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Sofia Sans Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-narrow: 'Sofia Sans Condensed Variable', 'Arial Narrow', sans-serif;
+  --font-mono: 'Spline Sans Mono Variable', ui-monospace, monospace;
+  --color-panel: var(--panel);
+  --color-joint: var(--panel-joint);
+  --color-deep: var(--panel-deep);
+  --color-sheet: var(--sheet);
+  --color-sheet-2: var(--sheet-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-track: var(--track);
+  --color-lamp: var(--lamp);
+  --color-press: var(--press);
+  --color-press-ink: var(--press-ink);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-wait: var(--wait);
+  --color-good-soft: var(--good-soft);
+  --color-bad-soft: var(--bad-soft);
+  --color-wait-soft: var(--wait-soft);
+  --color-bar: var(--bar);
+  --radius-plate: 4px;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--panel); color: var(--ink); font: 400 1rem/1.5 var(--font-sans); overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-narrow); font-weight: 650; line-height: 1.1; text-wrap: balance; }
+  h1 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); letter-spacing: -0.01em; }
+  h2 { font-size: 1.375rem; }
+  h3 { font-size: 1.125rem; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  a { color: inherit; }
+  /* A wide child scrolls inside its own box and never widens the page. */
+  :where(.grid) > * { min-width: 0; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
+  code, pre, .mono { font-family: var(--font-mono); font-size: 0.875em; }
+  dialog::backdrop { background: rgb(14 18 17 / 0.55); }
+  ::selection { background: var(--press); color: var(--press-ink); }
+}
+
+@layer components {
+  /* The tiles of the control panel */
+  .tiles {
+    background-color: var(--panel);
+    background-image: linear-gradient(var(--panel-joint) 1px, transparent 1px), linear-gradient(90deg, var(--panel-joint) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .sheet { background: var(--sheet); border-radius: var(--radius-plate); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.5rem; padding: 0.25rem 0.9rem;
+    border: 1.5px solid var(--ink); border-radius: var(--radius-plate); background: transparent; color: var(--ink);
+    font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap;
+    transition: transform 120ms ease-out, background-color 120ms ease-out, box-shadow 120ms ease-out;
+  }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn:disabled { opacity: 0.5; }
+  @media (hover: hover) { .btn:hover:not(:disabled) { background: color-mix(in srgb, var(--ink) 9%, transparent); } }
+
+  /* The yellow button of the panel. One per screen. */
+  .btn-press { background: var(--press); color: var(--press-ink); border-color: var(--track); box-shadow: 0 3px 0 var(--track); }
+  .btn-press:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 0 0 var(--track); }
+  @media (hover: hover) { .btn-press:hover:not(:disabled) { background: color-mix(in srgb, var(--press) 88%, white); } }
+
+  .btn-plain { border-color: transparent; }
+  .btn-bad { border-color: var(--bad); color: var(--bad); }
+  .btn-small { min-height: 2rem; padding: 0.125rem 0.625rem; font-size: 0.9375rem; }
+  .btn-icon { width: 2.5rem; padding: 0; border-color: transparent; }
+  .btn-icon.btn-small { width: 2rem; }
+
+  .field {
+    width: 100%; min-height: 2.5rem; padding: 0.4rem 0.65rem; background: var(--sheet); border: 1.5px solid var(--ink-2);
+    border-radius: var(--radius-plate); color: var(--ink);
+  }
+  .field::placeholder { color: var(--ink-2); opacity: 0.8; }
+  .field:focus-visible { outline: 3px solid var(--press); outline-offset: 0; border-color: var(--ink); }
+  .field[aria-invalid='true'] { border-color: var(--bad); }
+  select.field { padding-inline-end: 1.75rem; }
+  textarea.field { min-height: 6rem; resize: vertical; line-height: 1.45; }
+  .label { display: block; margin-bottom: 0.25rem; font-weight: 600; font-size: 0.9375rem; }
+  .hint { color: var(--ink-2); font-size: 0.875rem; }
+
+  /* A lamp with its state. Colour never speaks alone: the word stands next to it. */
+  .lamp { display: inline-block; flex: none; width: 0.75rem; height: 0.75rem; border-radius: 50%; border: 2px solid var(--track); background: var(--track-off); }
+  .lamp-succeeded { background: var(--lamp); }
+  .lamp-running, .lamp-waiting, .lamp-queued { background: var(--busy); }
+  .lamp-running, .lamp-waiting { animation: lamp 1s steps(2, jump-none) infinite; }
+  .lamp-failed, .lamp-timed_out { background: var(--bad); box-shadow: 0 0 0 2px var(--sheet), 0 0 0 4px var(--bad); }
+  @keyframes lamp { from { opacity: 1; } to { opacity: 0.45; } }
+
+  .tag { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.05rem 0.5rem; border-radius: 2px; background: var(--sheet-2); font-size: 0.875rem; font-weight: 550; white-space: nowrap; }
+
+  .skeleton { background: var(--sheet-2); border-radius: var(--radius-plate); animation: breathe 1.4s ease-in-out infinite alternate; }
+  @keyframes breathe { to { opacity: 0.55; } }
+
+  .rise { animation: rise 220ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+  dialog.box { margin: auto; padding: 0; width: min(34rem, calc(100vw - 2rem)); max-height: min(85dvh, 48rem); border: 0; border-radius: 6px; background: var(--sheet); color: var(--ink); }
+  dialog.box[open] { animation: rise 180ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+  /* Tracks */
+  .track-bed { fill: none; stroke: var(--track); stroke-width: 12; stroke-linejoin: round; stroke-linecap: butt; }
+  .track-lamps { fill: none; stroke: var(--track-off); stroke-width: 4; stroke-dasharray: 8 6; stroke-linejoin: round; }
+  .track-light { fill: none; stroke: var(--lamp); stroke-width: 4; stroke-dasharray: 8 6; stroke-linejoin: round; }
+  .track-light.is-busy { stroke: var(--busy); }
+  .track-mask { fill: none; stroke: white; stroke-width: 12; stroke-dasharray: 1; stroke-dashoffset: 0; animation: light-up 520ms cubic-bezier(0.4, 0, 0.3, 1) both; }
+  @keyframes light-up { from { stroke-dashoffset: 1; } }
+
+  /* Canvas */
+  .react-flow { --xy-background-color: transparent; }
+  .react-flow__node { cursor: grab; }
+  .react-flow__node:focus-visible { outline: none; }
+  .react-flow__node:focus-visible .plate { outline: 3px solid var(--press); outline-offset: 3px; }
+  .react-flow__node.selected .plate { box-shadow: 0 0 0 3px var(--press), 0 0 0 4.5px var(--track); }
+  .react-flow__edge.selected .track-bed, .react-flow__edge:focus-visible .track-bed { stroke-width: 17; stroke: var(--press); }
+  .react-flow__edge:focus-visible { outline: none; }
+  .react-flow__handle { width: 20px; height: 20px; border-radius: 50%; border: 4px solid var(--track); background: var(--sheet); }
+  .react-flow__handle::after { content: ''; position: absolute; inset: -14px; border-radius: 50%; }
+  .react-flow__handle.connectable:hover, .react-flow__handle.connectingfrom, .react-flow__handle.valid { background: var(--press); }
+  .is-connecting .react-flow__handle.target { background: var(--press); }
+  .react-flow__attribution { background: transparent; font-size: 11px; color: var(--ink-2); }
+  .react-flow__attribution a { color: inherit; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

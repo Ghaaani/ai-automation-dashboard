@@ -1,0 +1,72 @@
+[
+  {
+    "key": "sort-messages",
+    "name": "Sort customer messages",
+    "description": "AI reads a message, finds the topic and how urgent it is. Urgent ones alert you, the rest get a reply draft.",
+    "graph": {
+      "nodes": [
+        { "id": "start", "type": "start", "label": "Message arrives", "position": { "x": 0, "y": 168 }, "config": { "fields": [
+          { "name": "message", "type": "text", "required": true, "sample": "Hello, my parcel should have arrived on Monday and I need it today for a birthday. Can you help?" },
+          { "name": "customer", "type": "text", "required": false, "sample": "Salma" } ] } },
+        { "id": "sort", "type": "ai", "label": "Read and sort", "position": { "x": 312, "y": 168 }, "config": { "system": "You sort messages for a small online shop. Only use what the message says.", "prompt": "Sort this message and sum it up in one short sentence.\n\nMessage: {{start.message}}", "answer": "fields", "fields": [
+          { "name": "topic", "type": "choice", "options": ["billing", "delivery", "technical", "other"] },
+          { "name": "priority", "type": "choice", "options": ["urgent", "normal"] },
+          { "name": "summary", "type": "text", "description": "One short sentence" } ], "max_tokens": 400, "retries": 2 } },
+        { "id": "is_urgent", "type": "condition", "label": "Is it urgent?", "position": { "x": 624, "y": 168 }, "config": { "left": "{{sort.priority}}", "operator": "equals", "right": "urgent" } },
+        { "id": "alert", "type": "notify", "label": "Alert me", "position": { "x": 936, "y": 48 }, "config": { "title": "Urgent: {{sort.topic}}", "message": "{{start.customer}}: {{sort.summary}}" } },
+        { "id": "reply", "type": "ai", "label": "Draft a reply", "position": { "x": 936, "y": 288 }, "config": { "system": "You write short, friendly replies for a small online shop. Never promise a refund or a date.", "prompt": "Write a reply of at most three sentences to {{start.customer}}.\n\nMessage: {{start.message}}", "answer": "text", "max_tokens": 500, "retries": 2 } },
+        { "id": "result", "type": "result", "label": "Hand it over", "position": { "x": 1248, "y": 168 }, "config": { "fields": [
+          { "name": "topic", "value": "{{sort.topic}}" }, { "name": "priority", "value": "{{sort.priority}}" }, { "name": "summary", "value": "{{sort.summary}}" }, { "name": "reply", "value": "{{reply.text}}" } ] } }
+      ],
+      "edges": [
+        { "id": "e1", "source": "start", "target": "sort", "branch": null },
+        { "id": "e2", "source": "sort", "target": "is_urgent", "branch": null },
+        { "id": "e3", "source": "is_urgent", "target": "alert", "branch": "yes" },
+        { "id": "e4", "source": "is_urgent", "target": "reply", "branch": "no" },
+        { "id": "e5", "source": "alert", "target": "result", "branch": null },
+        { "id": "e6", "source": "reply", "target": "result", "branch": null }
+      ]
+    }
+  },
+  {
+    "key": "explain-repository",
+    "name": "Explain a GitHub project",
+    "description": "Fetches the public facts of a repository and turns them into a few plain sentences.",
+    "graph": {
+      "nodes": [
+        { "id": "start", "type": "start", "label": "Which project?", "position": { "x": 0, "y": 120 }, "config": { "fields": [
+          { "name": "owner", "type": "text", "required": true, "sample": "laravel" },
+          { "name": "repository", "type": "text", "required": true, "sample": "framework" } ] } },
+        { "id": "facts", "type": "http", "label": "Get the facts", "position": { "x": 312, "y": 120 }, "config": { "method": "GET", "url": "https://api.github.com/repos/{{start.owner}}/{{start.repository}}", "headers": [], "fields": [], "retries": 2 } },
+        { "id": "explain", "type": "ai", "label": "Say it simply", "position": { "x": 624, "y": 120 }, "config": { "system": "You explain software to people who do not write code.", "prompt": "Explain this project in three short sentences.\n\nText: {{facts.body.full_name}}. {{facts.body.description}} Main language: {{facts.body.language}}. Stars: {{facts.body.stargazers_count}}.", "answer": "text", "max_tokens": 500, "retries": 2 } },
+        { "id": "result", "type": "result", "label": "Explanation", "position": { "x": 936, "y": 120 }, "config": { "fields": [
+          { "name": "project", "value": "{{facts.body.full_name}}" }, { "name": "stars", "value": "{{facts.body.stargazers_count}}" }, { "name": "explanation", "value": "{{explain.text}}" } ] } }
+      ],
+      "edges": [
+        { "id": "e1", "source": "start", "target": "facts", "branch": null },
+        { "id": "e2", "source": "facts", "target": "explain", "branch": null },
+        { "id": "e3", "source": "explain", "target": "result", "branch": null }
+      ]
+    }
+  },
+  {
+    "key": "hand-to-n8n",
+    "name": "Hand a new contact to n8n",
+    "description": "Prepares a welcome text and sends it with the contact to a workflow in n8n.",
+    "graph": {
+      "nodes": [
+        { "id": "start", "type": "start", "label": "New contact", "position": { "x": 0, "y": 120 }, "config": { "fields": [
+          { "name": "name", "type": "text", "required": true, "sample": "Youssef" },
+          { "name": "interest", "type": "text", "required": false, "sample": "the evening course" } ] } },
+        { "id": "welcome", "type": "text", "label": "Write the welcome", "position": { "x": 312, "y": 120 }, "config": { "text": "Hello {{start.name}}, thank you for asking about {{start.interest}}. We will write to you soon." } },
+        { "id": "send", "type": "n8n", "label": "Send to n8n", "position": { "x": 624, "y": 120 }, "config": { "connection_id": null, "fields": [ { "name": "name", "value": "{{start.name}}" }, { "name": "text", "value": "{{welcome.text}}" } ], "retries": 2 } },
+        { "id": "result", "type": "result", "label": "Done", "position": { "x": 936, "y": 120 }, "config": { "fields": [ { "name": "n8n_status", "value": "{{send.status}}" }, { "name": "sent", "value": "{{welcome.text}}" } ] } }
+      ],
+      "edges": [
+        { "id": "e1", "source": "start", "target": "welcome", "branch": null },
+        { "id": "e2", "source": "welcome", "target": "send", "branch": null },
+        { "id": "e3", "source": "send", "target": "result", "branch": null }
+      ]
+    }
+  }
+]
